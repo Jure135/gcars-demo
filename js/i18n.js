@@ -363,8 +363,8 @@ const I18N = (() => {
     /* Usluge */
     "Ekskluzivne": "Exclusive",
     "usluge": "services",
-    "Kupnja luksuznog automobila mora biti jednako posebna kao i sam automobil. Zato vam nudimo kompletan paket usluga – od prvog kontakta do predaje ključeva i nakon toga.":
-      "Buying a luxury car should be just as special as the car itself. That is why we offer a complete package of services – from the first contact to the key handover and beyond.",
+    "Kupnja automobila mora biti jednako posebna kao i sam automobil. Zato vam nudimo kompletan paket usluga od prvog kontakta do predaje ključeva i nakon toga.":
+      "Buying a car should be just as special as the car itself. That is why we offer a complete package of services from the first contact to the key handover and beyond.",
     "Prodajemo vaš automobil umjesto vas – brzo, sigurno i uz najbolju cijenu.": "We sell your car for you – quickly, safely and at the best price.",
     "Saznajte više": "Learn more",
     "Pronalazak vozila": "Car sourcing",
