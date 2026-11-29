@@ -72,7 +72,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       const c = GC.CONTACT;
       GC.$("#contactCard").innerHTML = `
-        <h3>Salon</h3>
+        <h3>Prodajni salon</h3>
         <div class="item"><i class="bi bi-geo-alt"></i><div>${c.street}<br>${c.city}<br>${c.country}<br>
           <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.street + ", " + c.city)}" target="_blank" rel="noopener" class="link-tan">${GC.t("Prikaži na karti")}</a></div></div>
         <div class="item"><i class="bi bi-telephone"></i><a href="${c.phoneHref}">${c.phone}</a></div>
