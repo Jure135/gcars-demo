@@ -451,7 +451,7 @@ const I18N = (() => {
     "Kako funkcionira?": "How does it work?",
     "Procjena": "Valuation",
     "Pošaljite nam podatke o vozilu, a mi vam u roku 24 sata dajemo realnu procjenu.": "Send us your vehicle details and we will give you a realistic valuation within 24 hours.",
-    "Dogovor oko cijene": "Agreeing on the price",
+    "Prihvaćanje ponude": "Accepting the offer",
     "Iznos koji smo dogovorili odmah umanjujemo od cijene vozila koje kupujete.": "We deduct the agreed amount straight from the price of the vehicle you are buying.",
     "Odabir vozila": "Choosing a vehicle",
     "Birate vozilo iz naše ponude koje vam odgovara.": "You choose the vehicle from our range that suits you.",
