@@ -455,6 +455,7 @@ const I18N = (() => {
     "Iznos koji smo dogovorili odmah umanjujemo od cijene vozila koje kupujete.": "We deduct the agreed amount straight from the price of the vehicle you are buying.",
     "Odabir vozila": "Choosing a vehicle",
     "Birate vozilo iz naše ponude koje vam odgovara.": "You choose the vehicle from our range that suits you.",
+    "Iznos željenog vozila umanjujemo za dogovoreni iznos vašeg vozila.": "We reduce the price of your chosen vehicle by the agreed value of your vehicle.",
 
     /* Novosti i članak */
     "Novosti": "News",
