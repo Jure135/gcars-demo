@@ -697,6 +697,7 @@ img, video, iframe { max-width: 100%; }
   .gc-title { margin-bottom: 1rem; }
   .btn-gc { white-space: normal; text-align: center; line-height: 1.35; }
   .gc-hero-buttons .btn-gc { flex: 1 1 100%; }
+  .gc-hero-buttons .btn-gc-black { text-align: left; justify-content: flex-start; padding-left: 16px; }   /* tekst uz lijevi rub gumba */
   .gc-hero h1 { margin-bottom: 1.4rem; }
   .gc-page-hero { min-height: max(56vh, 380px); min-height: max(56svh, 380px); padding-bottom: 70px; }
   .gc-page-hero.short { min-height: max(40vh, 300px); min-height: max(40svh, 300px); padding-bottom: 50px; }
