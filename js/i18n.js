@@ -478,7 +478,7 @@ const I18N = (() => {
     "Opći upit": "General enquiry",
     "Probna vožnja": "Test drive",
     "Kupnja vozila": "Buying a vehicle",
-    "Prodaja / komisija": "Selling / consignment",
+    "Kupnja vozila po narudžbi": "Buying a vehicle to order",
     "Poruka *": "Message *",
     "Poruka mora imati barem 5 znakova.": "The message must be at least 5 characters long.",
     "Slažem se s obradom osobnih podataka u svrhu odgovora na upit. *": "I agree to the processing of my personal data for the purpose of answering my enquiry. *",

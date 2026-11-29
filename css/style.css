@@ -596,3 +596,205 @@ html.gc-i18n-pending body { visibility: hidden; }
   width: 44px; height: 44px; border-radius: 50%; background-color: #000; background-size: 45% 45%;
 }
 .carousel-control-prev:hover .carousel-control-prev-icon, .carousel-control-next:hover .carousel-control-next-icon { background-color: #2b2b2b; }
+
+/* =========================================================
+   Responzivnost za sve uređaje (mali mobiteli, landscape, tableti, veliki ekrani, notch)
+   ========================================================= */
+/* NAPOMENA: ne stavljati overflow na <html> – tada <body> postaje scroll-kontejner i "sticky" prestaje raditi */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-wrap: break-word; }
+img, video, iframe { max-width: 100%; }
+
+/* Visina na mobitelima: svh ne "skače" kad se pojavi/sakrije adresna traka
+   (samo glavni hero – podstranice imaju vlastitu, nižu visinu) */
+@supports (height: 100svh) {
+  .gc-hero:not(.gc-page-hero) { height: 100svh; }
+  .gc-featured .carousel-item { height: 88svh; }
+  @media (max-width: 767px) { .gc-featured .carousel-item { height: 92svh; } }
+}
+
+/* Bočni kontakt gumbi – veličina kroz varijablu, da hover/dodir ne mijenja veličinu na manjim ekranima */
+.gc-side-contact { --sc: 44px; }
+.gc-side-contact a { width: var(--sc); height: var(--sc); }
+.gc-side-contact a:hover { width: calc(var(--sc) + 8px); }
+@media (max-width: 767px) { .gc-side-contact { --sc: 38px; } }
+@media (max-width: 399px) { .gc-side-contact { --sc: 34px; } .gc-side-contact a { font-size: .85rem; } }
+@media (min-width: 2560px) { .gc-side-contact { --sc: 56px; } .gc-side-contact a { font-size: 1.3rem; } }
+
+/* Notch / zaobljeni rubovi (iPhone itd.) */
+.gc-side-contact { right: env(safe-area-inset-right, 0); }
+.gc-to-top { right: env(safe-area-inset-right, 0); bottom: env(safe-area-inset-bottom, 0); }
+.gc-header .container-fluid {
+  padding-left: max(3.5vw, env(safe-area-inset-left, 0px));
+  padding-right: max(3.5vw, env(safe-area-inset-right, 0px));
+}
+.gc-cookie { margin-bottom: env(safe-area-inset-bottom, 0); }
+
+/* Točkice slidera: veća površina za dodir (vidljiva crtica ostaje tanka) */
+.gc-featured-nav .dots button { width: 26px; height: 24px; padding: 10px 2px; border: 0; background-clip: content-box; flex: 0 0 auto; }
+@media (max-width: 359px) { .gc-featured-nav .dots button { width: 16px; padding: 10px 1px; } }
+/* puno slajdova na uskom ekranu: točkice se smanjuju, strelice ostaju na ekranu */
+.gc-featured-nav { padding-left: 16px; padding-right: 16px; }
+.gc-featured-nav > button { flex: 0 0 40px; }
+.gc-featured-nav .dots { flex: 0 1 auto; min-width: 0; gap: 0 4px; flex-wrap: wrap; justify-content: center; }
+
+/* Dodirni ekrani: bez "zaglavljenih" hover efekata */
+@media (hover: none) {
+  .gc-side-contact a span { display: none; }
+  .gc-side-contact a:hover { width: var(--sc); background: #000; }
+  .gc-car-card:hover { transform: none; box-shadow: none; }
+}
+
+/* Tablet i manje: Bootstrapov g-5 razmak (3rem) širi je od paddinga kontejnera pa red izlazi izvan ekrana */
+@media (max-width: 991px) {
+  .row.g-5 { --bs-gutter-x: 1.5rem; }
+  .gc-hero-content { top: 4vh; }
+  .gc-detail-panel { padding: 1.5rem; }
+  .gc-contact-card { padding: 1.8rem; }
+  .gc-brand-box-wrap::before, .gc-hatch::before { width: 30vw; }
+}
+/* tableti, mobiteli i svi ekrani na dodir (npr. iPad položen, 1024+ px): veća površina za dodir */
+@media (max-width: 991px), (pointer: coarse) {
+  .gc-footer-links li { margin-bottom: .35rem; }
+  .gc-footer-links a { padding: .35rem 0; }
+  .gc-footer-text a { display: inline-block; padding: .3rem 0; }
+  .gc-burger { padding: 10px 0; }
+  .gc-header .gc-logo { padding: 8px 0; }
+  .gc-footer-bottom a, .gc-breadcrumb a { display: inline-block; padding: .3rem 0; }
+  .gc-lang button { min-width: 32px; min-height: 30px; }
+  .gc-search button { min-width: 32px; min-height: 32px; }
+  .gc-contact-card a { display: inline-block; padding: .2rem 0; }
+}
+
+/* Između 992 i 1199 px: video u heroju ne smije prekriti tekst */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .gc-hero-video .gc-hero-content { max-width: 58%; }
+  .gc-hero-video .gc-hero-phone { right: 4vw; }
+}
+
+@media (max-width: 767px) {
+  .gc-header .container-fluid {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .gc-header-left { gap: 1rem; }
+  .gc-map { height: 340px; }
+  .gc-thumbs button { flex-basis: 84px; }
+  .gc-car-card .foot { flex-wrap: wrap; }
+  .gc-footer { padding: 56px 0 24px; }
+  .gc-footer-bottom { margin-top: 40px; }
+  .gc-footer-cta h3 { font-size: 1.35rem; }
+  .gc-wide-img:not(.gc-wide-img-fit) { height: 50vh; min-height: 280px; }
+  .gc-stats { gap: 24px; }
+  .gc-stats > div { flex: 1 1 140px; }
+}
+
+/* Mobiteli */
+@media (max-width: 575px) {
+  body { font-size: 14.5px; }
+  .section { padding: 56px 0; }
+  .section-sm { padding: 44px 0; }
+  .gc-title { margin-bottom: 1rem; }
+  .btn-gc { white-space: normal; text-align: center; line-height: 1.35; }
+  .gc-hero-buttons .btn-gc { flex: 1 1 100%; }
+  .gc-hero h1 { margin-bottom: 1.4rem; }
+  .gc-page-hero { min-height: max(56vh, 380px); min-height: max(56svh, 380px); padding-bottom: 70px; }
+  .gc-page-hero.short { min-height: max(40vh, 300px); min-height: max(40svh, 300px); padding-bottom: 50px; }
+  .gc-lead-line { gap: .9rem; }
+  .gc-lead-line::before { flex-basis: 32px; }
+  .gc-brand-box-wrap { padding: 40px 0; }
+  .gc-brand-box { padding: 32px 16px; }
+  .gc-brand-grid { gap: 8px; }
+  .gc-brand-grid a, .gc-brand-grid button { flex-basis: calc(50% - 8px); }
+  .gc-consign-box, .gc-tan-box { padding: 44px 16px; }
+  .gc-reel { flex-basis: 100%; aspect-ratio: 4/5; }
+  /* slider raste sa sadržajem – ništa se ne reže na niskim/uskim mobitelima */
+  .gc-featured .carousel-item { height: auto !important; min-height: max(520px, 88vh); min-height: max(520px, 88svh); }
+  .gc-featured-overlay { position: relative; min-height: inherit; }
+  .gc-featured-top { gap: 1rem; }
+  .gc-energy { padding: .9rem 1rem; }
+  .gc-energy dl div { padding-right: 0; }
+  .gc-detail-panel { padding: 1.2rem; }
+  .gc-detail-panel .price { font-size: 1.5rem; }
+  .gc-keyspecs div { padding: .7rem .8rem; }
+  .gc-spec-table th { width: 50%; padding-right: .8rem; }
+  .gc-contact-card { padding: 1.4rem; }
+  .gc-step { flex-basis: 100%; padding: 1.6rem 1.2rem; }
+  .gc-service .body { padding: 1.2rem; }
+  .gc-menu .offcanvas-header { padding: 1.2rem 1.25rem; }
+  .gc-menu .offcanvas-body { padding: .8rem 1.25rem 1.6rem; }
+  .gc-menu-links > li > a { font-size: 1.05rem; }
+  .gc-cookie { padding: 1.1rem; }
+  .gc-cookie .actions { flex-wrap: wrap; }
+  .gc-cookie .actions .btn-gc { flex: 1 1 auto; }
+  /* Alatna traka kolekcije: polja jedno ispod drugog, puna širina */
+  .gc-toolbar .filters { flex: 1 1 100%; }
+  .gc-toolbar .form-control, .gc-toolbar .form-select { max-width: none !important; flex: 1 1 100%; }
+  .gc-to-top { width: 40px; height: 40px; }
+}
+
+/* Vrlo uski ekrani (stari / mali mobiteli, preklopni u zatvorenom stanju) */
+@media (max-width: 359px) { :root { --gc-logo-h: 20px; } }
+@media (max-width: 399px) {
+  .gc-lang button { padding: .25rem .4rem; }
+  .gc-footer .row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+  .gc-footer-bottom { flex-direction: column; }
+  .gc-footer-bottom span + span::before, .gc-footer-bottom a::before { content: none; }
+  /* hero tekst ne smije biti širi od ekrana: duge riječi ("Ekskluzivne", "Automobili,") se smanjuju sa širinom */
+  .gc-hero-content { padding-right: 48px; width: 100%; min-width: 0; }
+  .gc-hero h1 { font-size: clamp(1.6rem, 10vw, 2.4rem); }
+  .gc-brand-grid a, .gc-brand-grid button { font-size: .72rem; }
+}
+@media (max-width: 299px) {
+  .gc-brand-grid a, .gc-brand-grid button { flex-basis: 100%; }
+}
+
+/* Mobitel položen (landscape) – mala visina ekrana */
+@media (max-height: 500px) and (orientation: landscape) {
+  .gc-hero, .gc-hero:not(.gc-page-hero) { height: auto; min-height: 100vh; min-height: 100svh; padding: calc(var(--gc-header-h) + 24px) 0 80px; }
+  .gc-hero-content { top: 0; }
+  .gc-hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 1rem; }
+  .gc-page-hero, .gc-page-hero.short { min-height: 0; padding-bottom: 50px; }
+  .gc-hero-video .gc-hero-phone { display: none; }
+  .gc-hero-video .gc-hero-media video.bg { filter: brightness(.6); transform: none; }
+  .gc-featured .carousel-item { height: auto !important; min-height: 100vh; min-height: 100svh; }
+  .gc-featured-overlay { position: relative; min-height: 100vh; min-height: 100svh; padding-top: 80px; }
+  .gc-energy { display: none; }
+  .gc-side-contact { top: auto; bottom: 52px; transform: none; }
+  .gc-detail-panel { position: static; }
+  .gc-menu .offcanvas-body { overflow-y: auto; }
+}
+
+/* Veliki ekrani (2K, 4K, TV) – šire i čitljivije */
+@media (min-width: 1600px) {
+  .container { max-width: 1480px; }
+  .gc-brand-box { max-width: 1400px; }
+}
+@media (min-width: 1920px) {
+  html { font-size: 17px; }
+  body { font-size: 16px; }
+  .container { max-width: 1640px; }
+  .gc-hero-content { max-width: 1100px; }
+}
+@media (min-width: 2560px) {
+  html { font-size: 20px; }
+  body { font-size: 19px; }
+  :root { --gc-header-h: 96px; --gc-logo-h: 42px; }
+  .container { max-width: 2100px; }
+  .gc-brand-box { max-width: 1900px; }
+  .gc-hero-content { max-width: 1500px; }
+  .gc-to-top { width: 56px; height: 56px; font-size: 1.3rem; }
+}
+
+/* Korisnici koji su isključili animacije u sustavu */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Ispis */
+@media print {
+  .gc-header, .gc-side-contact, .gc-to-top, .gc-cookie, .gc-hero-scroll, .gc-map { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
