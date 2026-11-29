@@ -407,7 +407,6 @@ const I18N = (() => {
     "Pristup međunarodnoj mreži kupaca": "Access to an international network of buyers",
     "Sigurna isplata i kompletna papirologija": "Secure payment and complete paperwork",
     "Diskrecija zajamčena": "Discretion guaranteed",
-    "Tvrtka specijalizirana za uvoz i prodaju svih vrsta rabljenih motornih vozila.": "A company specialising in the import and sale of all types of used motor vehicles.",
     // Ekskluzivne usluge (7 usluga)
     "Vozila sa lagera": "Vehicles in stock",
     "Sva vozila iz naše ponude nalaze se u salonu i spremna su za preuzimanje. Svako vozilo prije prodaje prolazi detaljan tehnički pregled, provjeru povijesti i dokumentacije te profesionalnu pripremu. Dođite, pogledajte ga uživo i odvezite ga isti dan.":
