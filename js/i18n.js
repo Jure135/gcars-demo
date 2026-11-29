@@ -451,12 +451,6 @@ const I18N = (() => {
     "Kako funkcionira?": "How does it work?",
     "Procjena": "Valuation",
     "Pošaljite nam podatke o vozilu, a mi vam u roku 24 sata dajemo realnu procjenu.": "Send us your vehicle details and we will give you a realistic valuation within 24 hours.",
-    "Priprema": "Preparation",
-    "Automobil pregledavamo, pripremamo, fotografiramo i izlažemo u salonu.": "We inspect, prepare and photograph the car and display it in our showroom.",
-    "Oglašavanje": "Advertising",
-    "Oglašavamo ga međunarodno i predstavljamo našoj mreži privatnih kupaca.": "We advertise it internationally and present it to our network of private buyers.",
-    "Isplata": "Payment",
-    "Nakon prodaje dobivate isplatu – sigurno i bez brige o papirologiji.": "Once sold, you get paid – safely and without worrying about paperwork.",
 
     /* Novosti i članak */
     "Novosti": "News",
