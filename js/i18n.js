@@ -408,9 +408,6 @@ const I18N = (() => {
     "Sigurna isplata i kompletna papirologija": "Secure payment and complete paperwork",
     "Diskrecija zajamčena": "Discretion guaranteed",
     "Tvrtka specijalizirana za uvoz i prodaju svih vrsta rabljenih motornih vozila.": "A company specialising in the import and sale of all types of used motor vehicles.",
-    "Također dovozimo i vozila po narudžbi prema Vašim željama.": "We also import vehicles to order, according to your wishes.",
-    "Sve vrste plaćanja (gotovinsko – transakcijski, leasing, kredit, kartice)": "All payment methods (cash – bank transfer, leasing, loan, cards)",
-    "Zamjena staro za novo": "Trade-in: old for new",
     // Ekskluzivne usluge (7 usluga)
     "Vozila sa lagera": "Vehicles in stock",
     "Sva vozila iz naše ponude nalaze se u salonu i spremna su za preuzimanje. Svako vozilo prije prodaje prolazi detaljan tehnički pregled, provjeru povijesti i dokumentacije te profesionalnu pripremu. Dođite, pogledajte ga uživo i odvezite ga isti dan.":
